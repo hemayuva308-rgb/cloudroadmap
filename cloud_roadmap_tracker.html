@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Career Roadmap 2025 — Your Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --border: #1e1e2e;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --phase1: #f59e0b;
+    --phase2: #f97316;
+    --phase3: #3b82f6;
+    --phase4: #8b5cf6;
+    --phase5: #10b981;
+    --phase6: #ec4899;
+    --done: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: #93c5fd;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(32px, 6vw, 60px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  h1 span { color: #3b82f6; }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+
+  .progress-bar-wrap {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .progress-label strong {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .phase {
+    margin-bottom: 40px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 28px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .phase-header:hover { background: rgba(255,255,255,0.02); }
+
+  .phase-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .phase-meta { flex: 1; }
+
+  .phase-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 3px;
+  }
+
+  .phase-sub {
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+  }
+
+  .phase-progress {
+    text-align: right;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+  }
+
+  .phase-progress .frac { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .chevron {
+    color: var(--muted);
+    transition: transform 0.3s;
+    font-size: 18px;
+  }
+
+  .phase.collapsed .chevron { transform: rotate(-90deg); }
+  .phase.collapsed .weeks { display: none; }
+
+  .weeks { padding: 8px 16px 16px; }
+
+  .week {
+    border-radius: 12px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+
+  .week-header:hover { background: rgba(255,255,255,0.03); }
+
+  .week-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    width: 52px;
+    flex-shrink: 0;
+  }
+
+  .week-title {
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .week-toggle {
+    color: var(--muted);
+    font-size: 14px;
+    transition: transform 0.2s;
+  }
+
+  .week.open .week-toggle { transform: rotate(90deg); }
+  .week:not(.open) .tasks { display: none; }
+
+  .tasks {
+    padding: 4px 16px 12px 80px;
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 4px;
+  }
+
+  .task:hover { background: rgba(255,255,255,0.04); }
+
+  .task input[type="checkbox"] {
+    display: none;
+  }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .task.done .check-box {
+    background: var(--done);
+    border-color: var(--done);
+  }
+
+  .check-icon {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .task.done .check-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .task-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    transition: color 0.2s;
+    flex: 1;
+  }
+
+  .task.done .task-text {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: rgba(107,107,128,0.5);
+  }
+
+  .tip {
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 4px 0 8px 0;
+    font-size: 12px;
+    color: #93c5fd;
+    font-family: 'Space Mono', monospace;
+    line-height: 1.6;
+  }
+
+  .tip::before { content: "💡 "; }
+
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    .phase { border: 1px solid #ccc; }
+    .weeks { display: block !important; }
+    .tasks { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Chennai → Cloud Engineer 2026</div>
+  <h1>Your Cloud Career<br><span>Roadmap</span></h1>
+  <p class="subtitle">MERN Stack → Cloud Engineer · 12 Months · Step by Step</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <strong id="pct">0%</strong>
+    </div>
+    <div class="bar"><div class="bar-fill" id="bar"></div></div>
+    <div class="progress-label" style="margin-top:10px;margin-bottom:0">
+      <span id="done-count">0 tasks done</span>
+      <span id="total-count">— total</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="roadmap"></div>
+
+<footer>
+  <p>Click any task to mark it complete ✓ &nbsp;·&nbsp; Progress saves automatically in your browser</p>
+  <p style="margin-top:8px">Built for you — Chennai → Cloud 🚀</p>
+</footer>
+
+<script>
+const phases = [
+  {
+    id: "p1",
+    icon: "☁️",
+    color: "#f59e0b",
+    title: "Phase 1 — Foundation",
+    sub: "Month 1–2 · Understand the Cloud World",
+    weeks: [
+      {
+        title: "Week 1 — What is Cloud? Big Picture",
+        tip: "Close all tabs. Just watch and understand. Don't code yet.",
+        tasks: [
+          "Watch 'Cloud Computing explained' on FreeCodeCamp YouTube",
+          "Understand what AWS, Azure, GCP is and the difference",
+          "Learn why companies use cloud instead of their own servers",
+          "Create your AWS Free Tier account at aws.amazon.com",
+          "Write 5 lines in your own words about what cloud is"
+        ]
+      },
+      {
+        title: "Week 2 — AWS Core Services Part 1",
+        tip: "Just watch and understand — no hands-on coding yet. Draw diagrams!",
+        tasks: [
+          "Learn what EC2 is — virtual computer in the cloud",
+          "Learn what S3 is — file and object storage",
+          "Draw a simple diagram showing EC2 and S3",
+          "Watch AWS official intro videos for EC2 and S3 on YouTube",
+          "Write 3 real-world use cases for EC2 and S3"
+        ]
+      },
+      {
+        title: "Week 3 — AWS Core Services Part 2",
+        tip: "IAM is the most important concept in AWS security. Take your time here.",
+        tasks: [
+          "Learn what IAM is — who can access what in AWS",
+          "Learn what VPC is — your private network in cloud",
+          "Learn what RDS is — managed database in cloud",
+          "Understand the difference between RDS and a regular database",
+          "Draw a diagram showing how VPC, EC2, and RDS connect"
+        ]
+      },
+      {
+        title: "Week 4 — First Hands-On Time",
+        tip: "AWS Free Tier gives you 750 hours of EC2 per month — use it freely!",
+        tasks: [
+          "Launch your very first EC2 instance (t2.micro — free tier)",
+          "SSH into your EC2 instance from your laptop",
+          "Upload a file to an S3 bucket",
+          "Create an IAM user with limited permissions",
+          "Explore the AWS console freely — click everything!"
+        ]
+      }
+    ]
+  },
+  {
+    id: "p2",
+    icon: "🏆",
+    color: "#f97316",
+    title: "Phase 2 — First Certification",
+    sub: "Month 2–3 · AWS Cloud Practitioner",
+    weeks: [
+      {
+        title: "Week 5 — Understand the Exam",
+        tip: "Download the official AWS exam guide — it's free on aws.amazon.com/certification",
+        tasks: [
+          "Download the official AWS Cloud Practitioner exam guide",
+          "Understand the 4 domains: Cloud Concepts, Security, Technology, Billing",
+          "Start FreeCodeCamp Cloud Practitioner course on YouTube",
+          "Set up a study schedule — minimum 1.5 hours daily",
+          "Join an AWS study group on Reddit or Discord"
+        ]
+      },
+      {
+        title: "Week 6 — Study Part 1",
+        tip: "Take notes in Tamil or English — whatever helps you remember better!",
+        tasks: [
+          "Study Cloud concepts and AWS global infrastructure (Regions, AZs)",
+          "Understand EC2 types, pricing models (On-Demand, Reserved, Spot)",
+          "Learn S3 storage classes and use cases",
+          "Learn RDS, DynamoDB, Aurora basics",
+          "Do 20 practice questions and review wrong answers"
+        ]
+      },
+      {
+        title: "Week 7 — Study Part 2",
+        tip: "Billing questions are easy marks in the exam — don't skip this!",
+        tasks: [
+          "Study IAM — users, groups, roles, policies",
+          "Learn AWS security services: Shield, WAF, GuardDuty",
+          "Understand AWS pricing and billing — Cost Explorer, Budgets",
+          "Learn AWS support plans (Basic, Developer, Business, Enterprise)",
+          "Do 25 practice questions daily"
+        ]
+      },
+      {
+        title: "Week 8 — Exam Prep and Give Exam!",
+        tip: "Score 80%+ on 3 mock tests before booking. Exam costs ~₹9,000.",
+        tasks: [
+          "Take 3 full mock exams (65 questions each)",
+          "Score above 80% consistently before booking",
+          "Book your exam on AWS website (Pearson VUE or online)",
+          "Review all weak areas one day before exam",
+          "Give the exam and PASS ✅ — you got this!"
+        ]
+      }
+    ]
+  },
+  {
+    id: "p3",
+    icon: "🐳",
+    color: "#3b82f6",
+    title: "Phase 3 — Real Engineering Skills",
+    sub: "Month 4–5 · Docker + CI/CD",
+    weeks: [
+      {
+        title: "Week 9 — Docker Basics",
+        tip: "Docker is asked in almost every cloud job interview. Master this!",
+        tasks: [
+          "Understand what Docker is and why companies use containers",
+          "Install Docker on your laptop",
+          "Run your first container: docker run hello-world",
+          "Learn Dockerfile basics — FROM, RUN, COPY, CMD",
+          "Containerize your existing MERN project with a Dockerfile"
+        ]
+      },
+      {
+        title: "Week 10 — Docker + AWS Together",
+        tip: "ECR is AWS's private Docker registry — similar to DockerHub but on AWS.",
+        tasks: [
+          "Push your Docker image to AWS ECR (Elastic Container Registry)",
+          "Deploy your containerized app on AWS ECS",
+          "Understand the difference between ECS and EKS",
+          "Learn Docker Compose for multi-container MERN setup",
+          "Make your MERN app run fully with Docker Compose locally"
+        ]
+      },
+      {
+        title: "Week 11 — Infrastructure as Code",
+        tip: "IaC means writing your cloud setup as code — no more clicking in console!",
+        tasks: [
+          "Understand what Infrastructure as Code (IaC) means",
+          "Learn AWS CloudFormation basics",
+          "Write your first CloudFormation template (create an S3 bucket)",
+          "Understand AWS CDK basics as an alternative",
+          "Deploy a simple EC2 + S3 setup using CloudFormation"
+        ]
+      },
+      {
+        title: "Week 12 — CI/CD Pipeline",
+        tip: "GitHub Actions is free and used by most companies. This skill is gold!",
+        tasks: [
+          "Understand what CI/CD is and why companies need it",
+          "Set up GitHub Actions on your MERN project repo",
+          "Create a workflow that runs tests automatically on push",
+          "Add auto-deploy to AWS when code is pushed to main branch",
+          "Test the full pipeline — push code and watch it deploy!"
+        ]
+      }
+    ]
+  },
+  {
+    id: "p4",
+    icon: "⚡",
+    color: "#8b5cf6",
+    title: "Phase 4 — Developer Associate Cert",
+    sub: "Month 6–7 · Second Certification — Big Salary Jump",
+    weeks: [
+      {
+        title: "Week 13-14 — Study Core Topics",
+        tip: "Stephane Maarek's course on YouTube is the gold standard for this exam.",
+        tasks: [
+          "Start Stephane Maarek Developer Associate course on YouTube",
+          "Master EC2 advanced — placement groups, Elastic IP, ENI",
+          "Learn Lambda deeply — triggers, layers, limits, pricing",
+          "Understand API Gateway — REST vs HTTP APIs",
+          "Learn DynamoDB — partition keys, GSI, LSI, streams",
+          "Study SQS and SNS — decoupling architecture patterns"
+        ]
+      },
+      {
+        title: "Week 15-16 — Study Advanced Topics",
+        tip: "CloudWatch and X-Ray questions appear a lot in the exam!",
+        tasks: [
+          "Learn CloudWatch — metrics, alarms, logs, dashboards",
+          "Understand X-Ray for distributed tracing and debugging",
+          "Study Elastic Beanstalk for easy app deployment",
+          "Learn CodeCommit, CodeBuild, CodeDeploy, CodePipeline",
+          "Understand Cognito for user authentication in cloud apps",
+          "Study KMS and Secrets Manager for security best practices"
+        ]
+      },
+      {
+        title: "Week 17 — Final Exam Prep",
+        tip: "This cert shows employers you are serious. Worth every rupee!",
+        tasks: [
+          "Take 5 full mock exams — 65 questions each",
+          "Score 85%+ consistently on mock tests",
+          "Review all wrong answers and understand the WHY",
+          "Read AWS whitepapers: Well-Architected Framework",
+          "Book your Developer Associate exam"
+        ]
+      },
+      {
+        title: "Week 18 — Give and Pass the Exam!",
+        tip: "You now have 2 AWS certifications. You are officially hireable!",
+        tasks: [
+          "Give the AWS Developer Associate exam",
+          "PASS ✅ — celebrate this win, you earned it!",
+          "Update LinkedIn with your new certification",
+          "Update your resume with both certifications",
+          "Post about your achievement online — visibility matters!"
+        ]
+      }
+    ]
+  },
+  {
+    id: "p5",
+    icon: "🚀",
+    color: "#10b981",
+    title: "Phase 5 — Build Your Portfolio",
+    sub: "Month 8–9 · 3 Projects That Get You Hired",
+    weeks: [
+      {
+        title: "Week 19-20 — Project 1: Deploy Your MERN App on AWS",
+        tip: "This is your hero project — document everything with a proper README!",
+        tasks: [
+          "Deploy MERN backend on EC2 with proper security groups",
+          "Move frontend static files to S3 with CloudFront CDN",
+          "Set up RDS (PostgreSQL or MySQL) for your database",
+          "Configure proper IAM roles — no hardcoded credentials",
+          "Add HTTPS with SSL certificate using AWS Certificate Manager",
+          "Write a detailed README explaining the architecture",
+          "Draw an architecture diagram and add it to GitHub"
+        ]
+      },
+      {
+        title: "Week 21-22 — Project 2: Serverless API",
+        tip: "Serverless = no servers to manage. Very popular in startups right now!",
+        tasks: [
+          "Build a REST API using Lambda + API Gateway",
+          "Use DynamoDB as the database for this project",
+          "Add authentication using AWS Cognito",
+          "Connect it to a simple React frontend",
+          "Deploy with CloudFormation or SAM (Serverless Application Model)",
+          "Add proper error handling and logging with CloudWatch",
+          "Push to GitHub with good README"
+        ]
+      },
+      {
+        title: "Week 23-24 — Project 3: Full CI/CD with Monitoring",
+        tip: "Showing automated pipelines in your portfolio makes you stand out!",
+        tasks: [
+          "Add complete CI/CD pipeline to Project 1 using GitHub Actions",
+          "Set up CloudWatch dashboards for monitoring",
+          "Configure alerts — get notified when something breaks",
+          "Add AWS Cost Budget alert to track spending",
+          "Write a blog post about what you built — even on LinkedIn",
+          "Record a short demo video walking through all 3 projects",
+          "Create a clean GitHub profile with pinned projects"
+        ]
+      }
+    ]
+  },
+  {
+    id: "p6",
+    icon: "💼",
+    color: "#ec4899",
+    title: "Phase 6 — Get Hired in Chennai!",
+    sub: "Month 10–12 · Job Preparation and Applications",
+    weeks: [
+      {
+        title: "Week 25-26 — Resume + LinkedIn",
+        tip: "Your resume should show WHAT YOU BUILT and the IMPACT — not just tools.",
+        tasks: [
+          "Build a strong 1-page resume with projects and certifications",
+          "Quantify everything — 'reduced load time by 40%' beats 'optimized app'",
+          "Optimize LinkedIn — proper headline, about section, skills",
+          "Connect with cloud engineers and recruiters in Chennai on LinkedIn",
+          "Post once a week about your learning journey on LinkedIn"
+        ]
+      },
+      {
+        title: "Week 27-28 — Interview Preparation",
+        tip: "Practice explaining your projects out loud — record yourself and watch it!",
+        tasks: [
+          "Study top 50 AWS interview questions for freshers",
+          "Practice explaining each project in 2 minutes clearly",
+          "Learn basic system design — how to design a URL shortener, chat app",
+          "Do 2 mock interviews with a friend or record yourself",
+          "Prepare 5 good questions to ask the interviewer"
+        ]
+      },
+      {
+        title: "Week 29-30 — Apply Aggressively",
+        tip: "Target Zoho, Freshworks, Payoda, Presidio, Aspire Systems in Chennai!",
+        tasks: [
+          "Apply on Naukri.com — search 'cloud developer fresher Chennai'",
+          "Apply on LinkedIn Jobs daily — set job alerts",
+          "Apply on Instahyre and Cutshort for startup roles",
+          "Target Chennai companies: Zoho, Freshworks, Aspire Systems, Payoda",
+          "Apply to at least 10 companies every week — volume matters",
+          "Follow up on applications after 7 days"
+        ]
+      },
+      {
+        title: "Week 31-52 — Keep Going Until You Land!",
+        tip: "Every rejection is feedback. Iterate your resume. Keep applying. You WILL get there!",
+        tasks: [
+          "Take every interview — even if you feel not ready",
+          "Note what questions they ask and prepare better",
+          "Update resume based on interview feedback",
+          "Keep building and learning while applying",
+          "Reach out to Chennai cloud community — attend meetups",
+          "LAND YOUR FIRST CLOUD JOB IN CHENNAI! 🎉"
+        ]
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = 'cloud_roadmap_v1';
+
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+}
+
+function saveDone(done) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(done)); } catch {}
+}
+
+let done = loadDone();
+let totalTasks = 0;
+
+function countDone() {
+  return Object.values(done).filter(Boolean).length;
+}
+
+function updateProgress() {
+  const d = countDone();
+  const pct = totalTasks ? Math.round((d / totalTasks) * 100) : 0;
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('done-count').textContent = d + ' tasks done';
+  document.getElementById('total-count').textContent = totalTasks + ' total';
+
+  // update phase progress
+  phases.forEach(phase => {
+    let phTotal = 0, phDone = 0;
+    phase.weeks.forEach(w => {
+      w.tasks.forEach((t, ti) => {
+        const key = phase.id + '_' + w.title + '_' + ti;
+        phTotal++;
+        if (done[key]) phDone++;
+      });
+    });
+    const el = document.getElementById('prog_' + phase.id);
+    if (el) el.innerHTML = `<div style="font-weight:700;color:${phase.color}">${phDone}/${phTotal}</div><div class="frac">tasks</div>`;
+  });
+}
+
+function render() {
+  const container = document.getElementById('roadmap');
+  container.innerHTML = '';
+  totalTasks = 0;
+
+  phases.forEach((phase, pi) => {
+    const phaseEl = document.createElement('div');
+    phaseEl.className = 'phase';
+    phaseEl.id = 'phase_' + phase.id;
+
+    // count tasks
+    let phTotal = 0;
+    phase.weeks.forEach(w => phTotal += w.tasks.length);
+    totalTasks += phTotal;
+
+    phaseEl.innerHTML = `
+      <div class="phase-header" onclick="togglePhase('${phase.id}')">
+        <div class="phase-icon" style="background:${phase.color}20;color:${phase.color}">${phase.icon}</div>
+        <div class="phase-meta">
+          <div class="phase-title" style="color:${phase.color}">${phase.title}</div>
+          <div class="phase-sub">${phase.sub}</div>
+        </div>
+        <div class="phase-progress" id="prog_${phase.id}"></div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="weeks" id="weeks_${phase.id}"></div>
+    `;
+
+    container.appendChild(phaseEl);
+
+    const weeksEl = phaseEl.querySelector('.weeks');
+
+    phase.weeks.forEach((week, wi) => {
+      const weekEl = document.createElement('div');
+      weekEl.className = 'week';
+      weekEl.id = `week_${phase.id}_${wi}`;
+
+      const tasksHTML = week.tasks.map((task, ti) => {
+        const key = phase.id + '_' + week.title + '_' + ti;
+        const isDone = done[key];
+        return `
+          <div class="task ${isDone ? 'done' : ''}" id="task_${key}" onclick="toggleTask('${key}')">
+            <div class="check-box"><span class="check-icon">✓</span></div>
+            <div class="task-text">${task}</div>
+          </div>
+        `;
+      }).join('');
+
+      weekEl.innerHTML = `
+        <div class="week-header" onclick="toggleWeek('${phase.id}', ${wi})">
+          <div class="week-num">WEEK ${wi + 1}</div>
+          <div class="week-title">${week.title}</div>
+          <div class="week-toggle">›</div>
+        </div>
+        <div class="tasks">
+          <div class="tip">${week.tip}</div>
+          ${tasksHTML}
+        </div>
+      `;
+
+      weeksEl.appendChild(weekEl);
+    });
+  });
+
+  updateProgress();
+}
+
+function togglePhase(id) {
+  const phase = document.getElementById('phase_' + id);
+  phase.classList.toggle('collapsed');
+}
+
+function toggleWeek(phaseId, wi) {
+  const week = document.getElementById(`week_${phaseId}_${wi}`);
+  week.classList.toggle('open');
+}
+
+function toggleTask(key) {
+  done[key] = !done[key];
+  saveDone(done);
+  const taskEl = document.getElementById('task_' + key);
+  if (taskEl) taskEl.classList.toggle('done', done[key]);
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
